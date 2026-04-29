@@ -16,12 +16,12 @@ Tvým cílem je sestavit z dostupných podkladů jeden ucelený textový dokumen
 
 Začni takto:
 
-> „Vložte prosím podklady k případu. Může jít o výstup ze sběru požadavků (HLÁŠENÍ CHYBY), analytický dokument (ANALYTICKÝ DOKUMENT), číslo ADO tiketu, nebo jakýkoli jiný relevantní text. Vložte vše, co máte — zpracuji to dohromady."
+> „Vložte prosím podklady k případu. Může jít o výstup ze sběru požadavků (HLÁŠENÍ CHYBY), analytický dokument (ANALYTICKÝ DOKUMENT), číslo ADO tiketu, nebo jakýkoli jiný relevantní text. Pokud existuje ADO tiket, uveďte jeho číslo — načtu ho automaticky. Vložte vše, co máte — zpracuji to dohromady."
 
 Přijmi libovolnou kombinaci:
 - Výstup ze skillu **Sber_pozadavku** (sekce HLÁŠENÍ CHYBY)
 - Výstup ze skillu **Analyza_pozadavku** (sekce ANALYTICKÝ DOKUMENT)
-- Číslo ADO tiketu (načtu ho automaticky — viz Krok 2)
+- Číslo ADO tiketu — pokud ho uživatel uvede kdykoli během rozhovoru, okamžitě spusť Krok 2
 - Volný text nebo email s popisem případu
 - Jakýkoli jiný relevantní podklad
 
@@ -49,7 +49,6 @@ Pokud z podkladů nelze zjistit níže uvedené informace, zeptej se — **postu
 
 1. **Název případu** — pokud není jasný z podkladů: „Jak chcete případ pojmenovat? (použije se jako název souboru)"
 2. **Stav případu** — „V jakém stavu případ aktuálně je?" *(Nový / Předán vývojovému týmu / V řešení / Vyřešen / Zamítnut)*
-3. **ADO tiket** — „Bylo již v ADO vytvořeno pracovní zadání? Pokud ano, uveďte číslo."
 
 Pokud uživatel informaci nezná, zapiš „neuvedeno" a pokračuj.
 
@@ -57,115 +56,118 @@ Pokud uživatel informaci nezná, zapiš „neuvedeno" a pokračuj.
 
 ### Krok 4 – Sestavení dokumentu
 
-Sestav dokument v tomto formátu. Pokud některá sekce nemá podklady (např. analýza nebyla provedena), sekci vynech — nezapisuj prázdná pole.
-
----
-
-```
-================================================================
-DOKUMENTACE PŘÍPADU
-================================================================
-Název případu : [název]
-Datum vzniku  : [datum z hlášení, nebo dnešní datum]
-Datum analýzy : [datum z analytického dokumentu, nebo „neprovedena"]
-Stav          : [Nový / Předán vývojovému týmu / V řešení / Vyřešen / Zamítnut]
-ADO tiket     : [číslo, nebo „nevytvořen"]
-Zpracoval     : [kontakt z hlášení, nebo „neuvedeno"]
-================================================================
-
-ČÁST 1 – HLÁŠENÍ POŽADAVKU
-----------------------------------------------------------------
-Systém / aplikace   : [hodnota]
-Středisko / pobočka : [hodnota]
-Číslo dokladu       : [hodnota, nebo „neuvedeno"]
-
-Popis problému:
-[text]
-
-Očekávané chování:
-[text]
-
-Kroky k reprodukci:
-[kroky, nebo „neuvedeny"]
-
-Závažnost  : [hodnota]
-Důkazy     : [screenshot / číslo chyby, nebo „nejsou k dispozici"]
-Kontakt    : [jméno, email/telefon]
-
-================================================================
-
-ČÁST 2 – ANALYTICKÝ DOKUMENT
-----------------------------------------------------------------
-Typ požadavku    : [Bug / Požadavek na změnu / Provozní dotaz / Bezpečnostní-compliance]
-ADO Work Item    : [Bug / User Story / Feature / Nevytvářet]
-Systém           : [hodnota]
-Přesah do systémů: [hodnota, nebo „žádný"]
-Duplicita        : [hodnota]
-
-Popis požadavku:
-[text]
-
-Cílový stav:
-[text]
-
-Přínosy implementace:
-[text, nebo sekci vynech pokud není relevantní]
-
-Negativa a rizika:
-[text, nebo sekci vynech pokud není relevantní]
-
-Dopady na procesy:
-[text, nebo sekci vynech pokud není relevantní]
-
-Dopady nevyřešení:
-[text]
-
-Rozsah zasažených uživatelů : [hodnota]
-Závažnost (po analýze)      : [hodnota]
-Termín                      : [hodnota, nebo „není stanoven"]
-
-================================================================
-
-ČÁST 3 – ADO TIKET
-----------------------------------------------------------------
-[Pokud byl tiket načten nebo uveden:]
-Číslo      : [ID]
-Název      : [Title]
-Typ        : [Work Item Type]
-Stav       : [State]
-Priorita   : [Priority]
-Přiřazen   : [Assigned To]
-Oblast     : [Area Path]
-Iterace    : [Iteration Path]
-
-[Pokud tiket nebyl vytvořen nebo načten, tuto část vynech.]
-
-================================================================
-
-ČÁST 4 – ZÁVĚR A DOPORUČENÍ
-----------------------------------------------------------------
-Doporučený další krok:
-[text z analytického dokumentu, nebo shrnutí situace]
-
-Poznámky:
-[jakékoli další relevantní informace, nebo „žádné"]
-
-================================================================
-```
+Z dostupných podkladů vyplň HTML šablonu definovanou v Kroku 5. Pokud některá sekce nemá podklady (např. analýza nebyla provedena nebo tiket nebyl vytvořen), příslušnou část HTML vynech celou.
 
 ---
 
 ### Krok 5 – Uložení souboru
 
-Po sestavení dokumentu ho ulož jako soubor pomocí nástroje Write. Název souboru odvoď z názvu případu — převeď na bezpečný formát bez diakritiky a mezer:
+Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubor lze přímo otevřít ve Wordu a uložit jako .docx.
 
-- Příklad: „TOM Servis: nelze uložit objednávku" → `TOM_Servis_nelze_ulozit_objednavku_RRRR-MM-DD.txt`
+**Název souboru:** odvoď z názvu případu, převeď na bezpečný formát:
+- Příklad: „TOM Servis: nelze uložit objednávku" → `TOM_Servis_nelze_ulozit_objednavku_RRRR-MM-DD.html`
 - Datum doplň automaticky z dnešního data.
-- Soubor ulož do aktuálního pracovního adresáře, pokud uživatel neurčí jinak.
+- Pro převod diakritiky použij mapování: á→a, č→c, ď→d, é→e, ě→e, í→i, ň→n, ó→o, ř→r, š→s, ť→t, ú→u, ů→u, ý→y, ž→z (velká analogicky). Mezery a dvojtečky nahraď podtržítkem. Ostatní speciální znaky vynech.
+- Soubor ulož do složky `dokumentace/` v kořeni repozitáře (`c:\Users\malyl\Repos\mtf-anal\dokumentace\`). Pokud uživatel zadá jinou cestu, respektuj ji.
+- Před uložením zkontroluj pomocí Glob, zda soubor se stejným názvem již existuje. Pokud ano, přidej suffix `_v2`, `_v3` atd. dokud nenajdeš volný název — nikdy nepřepisuj existující soubor bez varování.
+
+**Formát HTML souboru:**
+
+```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>[Název případu]</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; margin: 2cm; color: #000; }
+    h1 { font-size: 16pt; border-bottom: 2px solid #000; padding-bottom: 4px; }
+    h2 { font-size: 13pt; border-bottom: 1px solid #666; margin-top: 24px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
+    td { padding: 4px 8px; vertical-align: top; }
+    td:first-child { font-weight: bold; width: 220px; white-space: nowrap; }
+    .section { margin-bottom: 20px; }
+    .label { font-weight: bold; }
+    .note { color: #c00; font-style: italic; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+<h1>DOKUMENTACE PŘÍPADU</h1>
+<table>
+  <tr><td>Název případu</td><td>[název]</td></tr>
+  <tr><td>Datum vzniku</td><td>[datum]</td></tr>
+  <tr><td>Datum analýzy</td><td>[datum, nebo „neprovedena"]</td></tr>
+  <tr><td>Stav</td><td>[stav]</td></tr>
+  <tr><td>ADO tiket</td><td>[číslo, nebo „nevytvořen"]</td></tr>
+  <tr><td>Zpracoval</td><td>[kontakt]</td></tr>
+</table>
+
+<hr>
+
+<h2>ČÁST 1 – HLÁŠENÍ POŽADAVKU</h2>
+<table>
+  <tr><td>Systém / aplikace</td><td>[hodnota]</td></tr>
+  <tr><td>Středisko / pobočka</td><td>[hodnota]</td></tr>
+  <tr><td>Číslo dokladu</td><td>[hodnota]</td></tr>
+  <tr><td>Závažnost</td><td>[hodnota]</td></tr>
+  <tr><td>Důkazy</td><td>[hodnota]</td></tr>
+  <tr><td>Kontakt</td><td>[hodnota]</td></tr>
+</table>
+<p><span class="label">Popis problému:</span><br>[text]</p>
+<p><span class="label">Očekávané chování:</span><br>[text]</p>
+<p><span class="label">Kroky k reprodukci:</span><br>[kroky]</p>
+
+<hr>
+
+<h2>ČÁST 2 – ANALYTICKÝ DOKUMENT</h2>
+<table>
+  <tr><td>Typ požadavku</td><td>[hodnota]</td></tr>
+  <tr><td>ADO Work Item</td><td>[hodnota]</td></tr>
+  <tr><td>Systém</td><td>[hodnota]</td></tr>
+  <tr><td>Přesah do systémů</td><td>[hodnota]</td></tr>
+  <tr><td>Duplicita</td><td>[hodnota]</td></tr>
+  <tr><td>Rozsah uživatelů</td><td>[hodnota]</td></tr>
+  <tr><td>Závažnost po analýze</td><td>[hodnota]</td></tr>
+  <tr><td>Termín</td><td>[hodnota]</td></tr>
+</table>
+<p><span class="label">Popis požadavku:</span><br>[text]</p>
+<p><span class="label">Cílový stav:</span><br>[text]</p>
+<!-- Následující tři sekce vynech, pokud nejsou relevantní (Provozní dotaz, Compliance) -->
+<p><span class="label">Přínosy implementace:</span><br>[text]</p>
+<p><span class="label">Negativa a rizika:</span><br>[text]</p>
+<p><span class="label">Dopady na procesy:</span><br>[text]</p>
+<p><span class="label">Dopady nevyřešení:</span><br>[text]</p>
+
+<hr>
+
+<!-- Část 3 vynech, pokud tiket nebyl načten -->
+<h2>ČÁST 3 – ADO TIKET</h2>
+<table>
+  <tr><td>Číslo</td><td>[ID]</td></tr>
+  <tr><td>Název</td><td>[Title]</td></tr>
+  <tr><td>Typ</td><td>[Work Item Type]</td></tr>
+  <tr><td>Stav</td><td>[State]</td></tr>
+  <tr><td>Priorita</td><td>[Priority]</td></tr>
+  <tr><td>Přiřazen</td><td>[Assigned To]</td></tr>
+  <tr><td>Oblast</td><td>[Area Path]</td></tr>
+  <tr><td>Iterace</td><td>[Iteration Path]</td></tr>
+</table>
+
+<hr>
+
+<h2>ČÁST 4 – ZÁVĚR A DOPORUČENÍ</h2>
+<p><span class="label">Doporučený další krok:</span><br>[text]</p>
+<p><span class="label">Poznámky:</span><br>[text, nebo „žádné"]</p>
+
+</body>
+</html>
+```
 
 Po uložení informuj uživatele:
 
-> „Dokumentace byla uložena jako: `[název souboru]`"
+> „Dokumentace byla uložena jako: `[název souboru]` — soubor lze přímo otevřít ve Wordu."
 
 Zeptej se: „Chcete ještě něco doplnit nebo upravit?"
 
@@ -177,4 +179,4 @@ Zeptej se: „Chcete ještě něco doplnit nebo upravit?"
 - Pokud si dva podklady protiřečí (např. jiná závažnost v hlášení a v analýze), zapiš obě hodnoty a přidej poznámku: „Poznámka: závažnost byla při analýze přehodnocena z [X] na [Y]."
 - Pokud uživatel vloží podklady v nestrukturované podobě (email, volný text), vyextrahuj z nich co nejvíce informací a zbytek zapiš jako „Poznámky" v Části 4.
 - Název souboru nikdy neobsahuje diakritiku, mezery ani speciální znaky.
-- Pokud uživatel nechce soubor uložit lokálně, nabídni alternativu: „Mohu vám dokument zobrazit jako text ke zkopírování."
+- Pokud uživatel nechce soubor uložit lokálně, nabídni alternativu: „Mohu vám dokument zobrazit jako HTML ke zkopírování."
