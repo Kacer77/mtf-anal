@@ -1,5 +1,5 @@
 ---
-name: Analyza_pozadavku
+name: analyza-pozadavku
 description: >
   Skill pro analytické zpracování požadavku nebo hlášení chyby. Navazuje na výstup ze skillu Sber_pozadavku, ale lze použít i samostatně. Doplní chybějící informace, klasifikuje typ požadavku, vyhodnotí přínosy, dopady a přesah do jiných systémů, a navrhne konkrétní další krok. Použij vždy, když uživatel chce analyzovat, zhodnotit nebo rozklíčovat požadavek před tím, než putuje do ADO nebo k vývojovému týmu.
 ---

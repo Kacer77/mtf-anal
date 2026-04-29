@@ -1,5 +1,5 @@
 ---
-name: Dokumentace-pripadu
+name: dokumentace-pripadu
 description: >
   Skill pro vytvoření kompletní dokumentace jednoho případu. Agreguje výstupy ze skillů Sber_pozadavku a Analyza_pozadavku (případně dalších podkladů) do jednoho strukturovaného textového dokumentu a nabídne jeho uložení jako soubor. Použij vždy, když uživatel chce zdokumentovat případ, archivovat podklady k tiketu, nebo předat kompletní dokumentaci kolegovi či vývojovému týmu.
 ---

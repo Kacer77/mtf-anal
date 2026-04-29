@@ -1,5 +1,5 @@
 ---
-name: Sber_pozadavku
+name: sber-pozadavku
 description: >
   Skill pro hlášení chyb a problémů v systémech Mountfield. Vede uživatele krok za krokem strukturovanými otázkami a na konci vygeneruje kompletní popis bugu připravený pro Jiru nebo email. Použij vždy, když uživatel zmiňuje chybu, problém, závadu nebo nefunkčnost v jakémkoli systému (TOM, e-shop, interní portál, Snowflake, Power BI, pokladna, sklad, apod.) — i když neříká slovo "bug" nebo "hlášení". Reaguj na fráze jako "něco nefunguje", "systém mi hlásí chybu", "nevím jak nahlásit problém", "potřebuji popsat závadu", "chci nahlásit bug", "systém se chová divně", "tlačítko nefunguje", "dostanu chybovou hlášku".
 ---
