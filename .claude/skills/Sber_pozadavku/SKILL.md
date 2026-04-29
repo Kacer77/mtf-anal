@@ -55,13 +55,25 @@ Nabídni jednoduché možnosti:
 - Občas vadí, ale práci to nezastaví → **Medium**
 - Drobná nepříjemnost → **Low**
 
-### Krok 6 – Důkazy (volitelné)
+### Krok 6 – Číslo dokladu (volitelné)
+
+Zeptej se: **„Týká se problém konkrétního dokladu? Pokud ano, uveď prosím jeho číslo (např. číslo objednávky, faktury, příjemky, servisní zakázky...)."**
+
+Pokud ne, nevadí — pokračuj.
+
+### Krok 7 – Důkazy (volitelné)
 
 Zeptej se: **„Máš screenshot nebo číslo chybové hlášky? Není to povinné, ale pomůže to."**
 
 Pokud ano, požádej ho, ať ho přiloží k výstupu. Pokud ne, nevadí — pokračuj.
 
-### Krok 7 – Kontakt
+### Krok 8 – Středisko
+
+Zeptej se: **„Ve kterém středisku nebo pobočce problém vznikl?"**
+
+Pokud si uživatel není jistý, nabídni příklady: centrála, konkrétní prodejna, sklad, e-shop tým, zákaznický servis...
+
+### Krok 9 – Kontakt
 
 Zeptej se: **„Na koho se mají vývojáři obrátit, pokud budou mít otázky? (tvé jméno a email/telefon)"**
 
@@ -71,7 +83,7 @@ Kontakt je povinný údaj — bez něj vývojáři nemohou dohledat kontext ani 
 
 ## Sestavení výstupu
 
-Jakmile máš odpovědi na všechny klíčové otázky (minimálně kroky 1–5), sestavz hotový bug report. Datum nahlášení doplň automaticky — uživatele se na něj neptej. Uveď ho slovy:
+Jakmile máš odpovědi na všechny klíčové otázky (minimálně kroky 1–5), sestav hotový bug report. Datum nahlášení doplň automaticky — uživatele se na něj neptej. Uveď ho slovy:
 
 > „Skvělé, tady je připravený popis problému. Můžeš ho vložit přímo do Jiry nebo poslat emailem:"
 
@@ -99,9 +111,13 @@ _(doplň podle odpovědí z kroku 4)_
 
 **Závažnost:** [český popis] → [Jira priorita: Critical / High / Medium / Low]
 
+**Číslo dokladu:** [číslo objednávky / faktury / příjemky / servisní zakázky apod., nebo „neuvedeno"]
+
 **Důkazy:** [screenshot / číslo chyby, nebo „nejsou k dispozici"]
 
-**Kontakt:** [jméno, email/telefon z kroku 7]
+**Středisko / pobočka:** [odpověď z kroku 8]
+
+**Kontakt:** [jméno, email/telefon z kroku 9]
 
 **Datum nahlášení:** [dnešní datum]
 
