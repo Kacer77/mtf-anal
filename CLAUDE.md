@@ -15,6 +15,7 @@ mtf-anal/
   README.md                            # Azure DevOps default scaffold — ignore
   .claude/skills/
     ticket-validator/SKILL.md          # validates Bug / User Story tickets against HD template rules
+    intake-pozadavek/SKILL.md          # interaktivní sběr požadavků od pracovníků logistiky
 ```
 
 Anything beyond this is not yet established. New analyst skills, prompt templates, and reference docs are expected to be added here over time — keep them under `.claude/skills/<name>/SKILL.md` so they are auto-discovered.
@@ -27,3 +28,4 @@ Anything beyond this is not yet established. New analyst skills, prompt template
 | "Draft a User Story for …" | Produce a description that satisfies all 13 User Story checks before it is filed. Use the checklist as the outline.                                    |
 | "Rework / fix ticket #X"   | Validate first, then propose a rewritten description/repro-steps that turns every ❌ into ✅. Do not edit the ticket directly unless explicitly asked. |
 | "Is this a duplicate?"     | Search the TOM KB and ADO for similar tickets; report findings, do not auto-merge.                                                                     |
+| "Nový požadavek" / "Zadat požadavek" | Run the `intake-pozadavek` skill — guided intake for logistics colleagues.                                                                |
