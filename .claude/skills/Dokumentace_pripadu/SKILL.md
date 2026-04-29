@@ -37,7 +37,9 @@ Pokud uživatel uvedl číslo ADO tiketu, načti ho:
 az boards work-item show --id <ID> --expand all -o json --org https://dev.azure.com/mountfieldcz
 ```
 
-Z výsledku extrahuj: Title, Work Item Type, State, Priority, Description, Repro Steps, Assigned To, Area Path, Iteration Path.
+Z výsledku extrahuj: Title, Work Item Type, State, Priority, Description, Repro Steps, Assigned To, Area Path, Iteration Path, Created By, Created Date.
+
+Pokud chybí podklady z hlášení, použij data z tiketu jako náhradu pro záhlaví dokumentu: `Created By` → pole Nahlásil, `Created Date` → pole Datum vzniku.
 
 Pokud příkaz selže, pokračuj s podklady, které máš, a zaznamenej „ADO tiket #[ID] — nepodařilo se načíst".
 
@@ -45,10 +47,18 @@ Pokud příkaz selže, pokračuj s podklady, které máš, a zaznamenej „ADO t
 
 ### Krok 3 – Doplňující otázky
 
-Pokud z podkladů nelze zjistit níže uvedené informace, zeptej se — **postupně, ne najednou**:
+Pokud byl ADO tiket načten v Kroku 2, odvoď automaticky:
+- **Název případu** → z pole `Title`
+- **Stav případu** → z pole `State`
 
-1. **Název případu** — pokud není jasný z podkladů: „Jak chcete případ pojmenovat? (použije se jako název souboru)"
+Pokud tiket načten nebyl nebo pole chybí, zeptej se — **postupně, ne najednou**:
+
+1. **Název případu** — „Jak chcete případ pojmenovat? (použije se jako název souboru)"
 2. **Stav případu** — „V jakém stavu případ aktuálně je?" *(Nový / Předán vývojovému týmu / V řešení / Vyřešen / Zamítnut)*
+
+Navíc se vždy zeptej (pokud není zřejmé z podkladů):
+
+3. **Zpracoval** — „Kdo dokumentaci zpracoval? (vaše jméno, nebo ‚neuvedeno')" — toto pole označuje analytika, ne uživatele, který chybu nahlásil.
 
 Pokud uživatel informaci nezná, zapiš „neuvedeno" a pokračuj.
 
@@ -60,7 +70,7 @@ Z dostupných podkladů vyplň HTML šablonu definovanou v Kroku 5. Pokud někte
 
 ---
 
-### Krok 5 – Uložení souboru
+### Krok 5 – Sestavení a uložení souboru
 
 Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubor lze přímo otevřít ve Wordu a uložit jako .docx.
 
@@ -84,8 +94,8 @@ Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubo
     h1 { font-size: 16pt; border-bottom: 2px solid #000; padding-bottom: 4px; }
     h2 { font-size: 13pt; border-bottom: 1px solid #666; margin-top: 24px; }
     table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
-    td { padding: 4px 8px; vertical-align: top; }
-    td:first-child { font-weight: bold; width: 220px; white-space: nowrap; }
+    td { padding: 4px 8px; vertical-align: top; border: 1px solid #ccc; }
+    td:first-child { font-weight: bold; width: 220px; }
     .section { margin-bottom: 20px; }
     .label { font-weight: bold; }
     .note { color: #c00; font-style: italic; }
@@ -101,7 +111,8 @@ Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubo
   <tr><td>Datum analýzy</td><td>[datum, nebo „neprovedena"]</td></tr>
   <tr><td>Stav</td><td>[stav]</td></tr>
   <tr><td>ADO tiket</td><td>[číslo, nebo „nevytvořen"]</td></tr>
-  <tr><td>Zpracoval</td><td>[kontakt]</td></tr>
+  <tr><td>Nahlásil</td><td>[jméno / kontakt uživatele, který problém nahlásil]</td></tr>
+  <tr><td>Zpracoval</td><td>[jméno analytika, který dokumentaci sestavil]</td></tr>
 </table>
 
 <hr>
@@ -134,7 +145,6 @@ Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubo
 </table>
 <p><span class="label">Popis požadavku:</span><br>[text]</p>
 <p><span class="label">Cílový stav:</span><br>[text]</p>
-<!-- Následující tři sekce vynech, pokud nejsou relevantní (Provozní dotaz, Compliance) -->
 <p><span class="label">Přínosy implementace:</span><br>[text]</p>
 <p><span class="label">Negativa a rizika:</span><br>[text]</p>
 <p><span class="label">Dopady na procesy:</span><br>[text]</p>
@@ -142,7 +152,6 @@ Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubo
 
 <hr>
 
-<!-- Část 3 vynech, pokud tiket nebyl načten -->
 <h2>ČÁST 3 – ADO TIKET</h2>
 <table>
   <tr><td>Číslo</td><td>[ID]</td></tr>
@@ -158,6 +167,10 @@ Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubo
 <hr>
 
 <h2>ČÁST 4 – ZÁVĚR A DOPORUČENÍ</h2>
+<table>
+  <tr><td>Schválil</td><td>[jméno analytika / manažera, který případ posunul dál, nebo „neuvedeno"]</td></tr>
+  <tr><td>Cílový sprint / iterace</td><td>[sprint nebo iterace, nebo „není stanoven"]</td></tr>
+</table>
 <p><span class="label">Doporučený další krok:</span><br>[text]</p>
 <p><span class="label">Poznámky:</span><br>[text, nebo „žádné"]</p>
 
@@ -176,7 +189,9 @@ Zeptej se: „Chcete ještě něco doplnit nebo upravit?"
 ## Důležité zásady
 
 - Neupravuj obsah podkladů — přepisuj pouze formátování, ne věcný obsah.
+- Části 2, 3 a podmíněné odstavce (Přínosy, Negativa, Dopady na procesy) vynech celé, pokud pro ně nemáš podklady — negeneruj prázdné sekce ani prázdné tabulky.
+- Do výsledného HTML souboru nezapisuj žádné HTML komentáře — jsou určeny pouze pro instrukce AI, ne pro uložený dokument.
 - Pokud si dva podklady protiřečí (např. jiná závažnost v hlášení a v analýze), zapiš obě hodnoty a přidej poznámku: „Poznámka: závažnost byla při analýze přehodnocena z [X] na [Y]."
-- Pokud uživatel vloží podklady v nestrukturované podobě (email, volný text), vyextrahuj z nich co nejvíce informací a zbytek zapiš jako „Poznámky" v Části 4.
+- Pokud uživatel vloží podklady v nestrukturované podobě (email, volný text) bez strukturovaného hlášení nebo analýzy, upozorni ho jednou větou před sestavením: „Z tohoto textu sestavím zkrácený dokument — části Hlášení a Analýza budou vynechány. Pokud chcete kompletní dokumentaci, vložte výstup ze sběru požadavků nebo proveďte analýzu." Pak pokračuj bez čekání. Vyextrahuj co nejvíce informací a zbytek zapiš jako „Poznámky" v Části 4.
 - Název souboru nikdy neobsahuje diakritiku, mezery ani speciální znaky.
 - Pokud uživatel nechce soubor uložit lokálně, nabídni alternativu: „Mohu vám dokument zobrazit jako HTML ke zkopírování."
