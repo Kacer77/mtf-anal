@@ -49,7 +49,7 @@ Pokud příkaz selže, pokračuj s podklady, které máš, a zaznamenej „ADO t
 
 Pokud byl ADO tiket načten v Kroku 2, odvoď automaticky:
 - **Název případu** → z pole `Title`
-- **Stav případu** → z pole `State`
+- **Stav případu** → z pole `State`, přeloženo: `New` → Nový, `Active` → V řešení, `Resolved` → Vyřešen, `Closed` → Vyřešen, `On Hold` → V řešení. Pokud hodnota neodpovídá žádnému mapování, zapiš ji tak, jak ji vrátil ADO.
 
 Pokud tiket načten nebyl nebo pole chybí, zeptej se — **postupně, ne najednou**:
 
@@ -72,7 +72,7 @@ Z dostupných podkladů vyplň HTML šablonu definovanou v Kroku 5. Pokud někte
 
 ### Krok 5 – Sestavení a uložení souboru
 
-Po sestavení dokumentu ho ulož jako HTML soubor pomocí nástroje Write. Soubor lze přímo otevřít ve Wordu a uložit jako .docx.
+Sestav dokument podle níže uvedené HTML šablony a ulož ho jako soubor pomocí nástroje Write. Soubor lze přímo otevřít ve Wordu a uložit jako .docx.
 
 **Název souboru:** odvoď z názvu případu, převeď na bezpečný formát:
 - Příklad: „TOM Servis: nelze uložit objednávku" → `TOM_Servis_nelze_ulozit_objednavku_RRRR-MM-DD.html`
@@ -189,7 +189,7 @@ Zeptej se: „Chcete ještě něco doplnit nebo upravit?"
 ## Důležité zásady
 
 - Neupravuj obsah podkladů — přepisuj pouze formátování, ne věcný obsah.
-- Části 2, 3 a podmíněné odstavce (Přínosy, Negativa, Dopady na procesy) vynech celé, pokud pro ně nemáš podklady — negeneruj prázdné sekce ani prázdné tabulky.
+- Části 1, 2, 3 a podmíněné odstavce (Přínosy, Negativa, Dopady na procesy) vynech celé, pokud pro ně nemáš podklady — negeneruj prázdné sekce ani prázdné tabulky.
 - Do výsledného HTML souboru nezapisuj žádné HTML komentáře — jsou určeny pouze pro instrukce AI, ne pro uložený dokument.
 - Pokud si dva podklady protiřečí (např. jiná závažnost v hlášení a v analýze), zapiš obě hodnoty a přidej poznámku: „Poznámka: závažnost byla při analýze přehodnocena z [X] na [Y]."
 - Pokud uživatel vloží podklady v nestrukturované podobě (email, volný text) bez strukturovaného hlášení nebo analýzy, upozorni ho jednou větou před sestavením: „Z tohoto textu sestavím zkrácený dokument — části Hlášení a Analýza budou vynechány. Pokud chcete kompletní dokumentaci, vložte výstup ze sběru požadavků nebo proveďte analýzu." Pak pokračuj bez čekání. Vyextrahuj co nejvíce informací a zbytek zapiš jako „Poznámky" v Části 4.
