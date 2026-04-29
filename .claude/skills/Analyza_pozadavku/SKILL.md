@@ -46,31 +46,25 @@ Teprve po zodpovězení těchto otázek přejdi do Fáze 2. Neptej se na vše na
 
 Jakmile máš kompletní vstupní podklady, pokračuj těmito otázkami — opět **postupně, ne najednou**:
 
-#### A – Přínosy
-
-Zeptej se: **„Co konkrétního se zlepší, pokud bude tento požadavek vyřešen? Např. úspora času, méně chyb, spokojenější zákazníci, splnění předpisu..."**
-
-Pokud uživatel odpoví vágně („bude to lepší"), pomozte konkretizovat: „O kolik odhadujete úsporu času? Kolik lidí to pocítí? Je to nutné kvůli nějakému termínu nebo předpisu?"
-
-#### B – Dopady nevyřešení
+#### A – Dopady nevyřešení
 
 Zeptej se: **„Co se stane, pokud to nevyřešíme? Hrozí finanční ztráta, výpadek procesu, nespokojenost zákazníků, porušení předpisu?"**
 
-#### C – Rozsah zasažených uživatelů
+#### B – Rozsah zasažených uživatelů
 
 Zeptej se: **„Kolik lidí nebo poboček je tímto problémem/požadavkem zasaženo? Jde o jednoho uživatele, celé středisko, nebo všechny uživatele systému?"**
 
-#### D – Přesah do jiných systémů
+#### C – Přesah do jiných systémů
 
 Zeptej se: **„Dotýká se tento požadavek i jiných systémů nebo oblastí než jen toho uvedeného? Například: ovlivní to i D365, e-shop, BI, Ekonomiku, TOM Prodej, TOM Logistiku nebo integraci s externím partnerem?"**
 
 Pokud uživatel neví, nabídni vodítko: „Přemýšlejte, odkud data do systému přicházejí a kam ze systému odcházejí — tam bývá přesah."
 
-#### E – Termín nebo deadline
+#### D – Termín nebo deadline
 
 Zeptej se: **„Existuje termín, do kdy musí být požadavek vyřešen? Např. legislativní lhůta, sezónní špička, plánované spuštění..."**
 
-#### F – Kontrola duplicit v Azure DevOps
+#### E – Kontrola duplicit v Azure DevOps
 
 Proveď automatické vyhledávání podobných work itemů. Urči projekt podle primárního systému:
 
@@ -79,7 +73,8 @@ Proveď automatické vyhledávání podobných work itemů. Urči projekt podle 
 | TOM Servis / TOM Prodej / TOM Logistika | `MTF_IT_Produkty` |
 | D365 | `MTF_D365_IGS` |
 | BI | `MTF_BI` |
-| Ostatní | Vyhledej ve všech třech projektech |
+| Integrace mezi systémy | `MTF_INT_IGS` |
+| Ostatní | Vyhledej ve všech čtyřech projektech |
 
 Spusť WIQL dotaz — z názvu / popisu požadavku extrahuj 2–3 klíčová slova a dosaď je jako `keyword1`, `keyword2`:
 
@@ -114,6 +109,28 @@ Pokud uživatel nesouhlasí, upřesni klasifikaci na základě jeho komentáře.
 
 ---
 
+### Fáze 3a – Rozvojová analýza (pouze pro Bug a Požadavek na změnu)
+
+Pokud je výsledek klasifikace **Bug** nebo **Požadavek na změnu**, pokračuj těmito třemi otázkami před Fází 4. Neptej se na vše najednou.
+
+#### Přínosy implementace
+
+Zeptej se: **„Co konkrétního tato změna nebo oprava přinese? Např. úspora času, méně chyb, spokojenější zákazníci, splnění předpisu, zjednodušení procesu..."**
+
+Pokud uživatel odpoví vágně, konkretizuj: „O kolik odhadujete úsporu? Kolik lidí to pocítí?"
+
+#### Negativa a rizika implementace
+
+Zeptej se: **„Jaká jsou možná negativa nebo rizika, pokud tuto změnu provedeme? Např. dočasný výpadek, nutnost přeškolení uživatelů, vliv na jiný proces, zvýšená zátěž systému..."**
+
+Pokud uživatel žádná negativa nevidí, přijmi to — zapiš „žádná identifikována" a pokračuj.
+
+#### Dopady na stávající procesy a uživatele
+
+Zeptej se: **„Jak tato změna ovlivní stávající způsob práce? Bude potřeba upravit nějaký postup, návod nebo nastavení oprávnění? Dotkne se to i uživatelů, kteří s tímto problémem nesouvisí?"**
+
+---
+
 ### Fáze 4 – Posouzení závažnosti
 
 Porovnej závažnost uvedenou v hlášení s informacemi z fáze 2 (dopady, rozsah, termín). Pokud neodpovídá, navrhni úpravu s odůvodněním:
@@ -138,6 +155,8 @@ Použij přesně tento formát:
 
 **Typ požadavku:** Bug / Požadavek na změnu / Provozní dotaz / Bezpečnostní-compliance
 
+**ADO Work Item Type:** [Bug / User Story / Feature / Nevytvářet]
+
 **Systém / aplikace:** [primárně zasažený systém]
 
 **Přesah do dalších systémů:** [seznam systémů s vlastníky, nebo „žádný identifikován"]
@@ -156,8 +175,14 @@ Použij přesně tento formát:
 3. [krok]
 _(pouze pro Bug; u CR vynech nebo nahraď popisem scénáře použití)_
 
-**Přínosy vyřešení:**
+**Přínosy implementace:**
 [Konkrétní přínosy — úspora, kvalita, compliance, spokojenost zákazníků...]
+
+**Negativa a rizika implementace:**
+[Možná negativa nebo rizika provedení změny, nebo „žádná identifikována"]
+
+**Dopady na stávající procesy:**
+[Vliv na způsob práce, nutnost přeškolení, úpravy postupů, dopad na ostatní uživatele...]
 
 **Dopady nevyřešení:**
 [Co hrozí, pokud zůstane nevyřešeno]
@@ -176,8 +201,6 @@ _(s poznámkou, pokud byla přehodnocena oproti původnímu hlášení)_
 **Kontakt:** [jméno, email/telefon]
 
 **Datum analýzy:** [dnešní datum]
-
-**ADO Work Item Type:** [Bug / User Story / Feature / Nevytvářet]
 
 **Doporučený další krok:**
 [Konkrétní akce — např. „Vytvořit Bug s prioritou High a zařadit do sprintu", „Vytvořit User Story a předat product ownerovi k odhadu", „Předat architektovi k posouzení přesahu do D365 před vytvořením ticketu", „Nevytvářet ticket — jde o provozní dotaz, uživatel přesměrován na školitele", „Sloučit s existujícím ticketem #XYZ"]
@@ -209,3 +232,5 @@ Pokud systém v tabulce není, napiš „vlastník systému není v evidenci —
 - Pokud uživatel nezná odpověď na analytickou otázku, zapiš „neuvedeno" a pokračuj — analýza může být i částečná.
 - Nikdy neupravuj závažnost automaticky. Pokud pozdější odpovědi (dopady, rozsah, termín) naznačují, že původně uvedená závažnost neodpovídá, upozorni na to ve Fázi 4 a navrhni přehodnocení s odůvodněním — rozhodnutí je vždy na uživateli.
 - Pokud uživatel vloží již kompletní a detailní popis, přeskoč otázky, na které máš odpověď, a zeptej se jen na skutečně chybějící pole.
+- Pole **Přínosy implementace**, **Negativa a rizika implementace** a **Dopady na stávající procesy** vyplňuj pouze pro typ **Bug** a **Požadavek na změnu**. Pro Provozní dotaz a Bezpečnostní-compliance tato pole ve výstupu vynech.
+- Pokud analytik kdykoli v průběhu analýzy rozhodne, že chce požadavek zamítnout nebo analýzu ukončit, respektuj to bez dalších otázek. Sestav zkrácený výstup pouze s poli: Název, Typ požadavku, Doporučený další krok (ve tvaru „Zamítnuto — [důvod]") a Datum analýzy.
